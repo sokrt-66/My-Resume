@@ -1,4 +1,4 @@
-import { Github, Mail, Menu, X, Moon, Sun } from 'lucide-react';
+import { Github, Mail, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { usePortfolioStore } from '../../store/usePortfolioStore';
 
@@ -12,7 +12,7 @@ const navItems = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const { activeSection, setActiveSection, isDarkMode, toggleDarkMode } = usePortfolioStore();
+  const { activeSection, setActiveSection } = usePortfolioStore();
 
   const handleNavClick = (id: string) => {
     setActiveSection(id);
@@ -22,24 +22,24 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-dark-bg/80 backdrop-blur-md border-b border-dark-border">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-cream-50/90 backdrop-blur-md border-b border-cream-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <span className="text-xl font-display font-bold text-gradient">YM</span>
+            <span className="text-2xl font-serif font-bold text-forest tracking-wider">YM</span>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-10">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => handleNavClick(item.id)}
-                className={`text-sm font-medium transition-colors duration-200 ${
+                className={`text-sm font-medium tracking-wide transition-colors duration-200 ${
                   activeSection === item.id
-                    ? 'text-primary'
-                    : 'text-gray-300 hover:text-white'
+                    ? 'text-accent'
+                    : 'text-forest/70 hover:text-forest'
                 }`}
               >
                 {item.label}
@@ -49,27 +49,21 @@ export default function Navbar() {
 
           {/* Right side actions */}
           <div className="flex items-center space-x-4">
-            <button
-              onClick={toggleDarkMode}
-              className="p-2 rounded-lg bg-dark-card hover:bg-dark-border transition-colors"
-            >
-              {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
             <a
               href="https://github.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-dark-card hover:bg-dark-border transition-colors"
+              className="p-2 rounded-lg text-forest/70 hover:text-forest hover:bg-cream-200 transition-colors"
             >
-              <Github size={18} />
+              <Github size={20} />
             </a>
 
             {/* Mobile menu button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden p-2 rounded-lg bg-dark-card"
+              className="md:hidden p-2 rounded-lg text-forest/70 hover:text-forest hover:bg-cream-200 transition-colors"
             >
-              {isOpen ? <X size={18} /> : <Menu size={18} />}
+              {isOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
@@ -77,16 +71,16 @@ export default function Navbar() {
 
       {/* Mobile Navigation */}
       {isOpen && (
-        <div className="md:hidden bg-dark-bg border-t border-dark-border">
-          <div className="px-4 py-3 space-y-2">
+        <div className="md:hidden bg-cream-100 border-t border-cream-200">
+          <div className="px-4 py-4 space-y-2">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => handleNavClick(item.id)}
-                className={`block w-full text-left px-4 py-2 rounded-lg transition-colors ${
+                className={`block w-full text-left px-4 py-3 rounded-lg transition-colors ${
                   activeSection === item.id
-                    ? 'bg-primary/20 text-primary'
-                    : 'text-gray-300 hover:bg-dark-card'
+                    ? 'bg-cream-300 text-accent'
+                    : 'text-forest/70 hover:bg-cream-200 hover:text-forest'
                 }`}
               >
                 {item.label}

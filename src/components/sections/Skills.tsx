@@ -19,23 +19,23 @@ export default function Skills() {
   }, {} as Record<string, typeof skills>);
 
   return (
-    <section id="skills" className="py-24 bg-dark-card">
+    <section id="skills" className="py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-20"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.6 }}
         >
-          <h2 className="text-4xl font-display font-bold mb-4">
-            技术 <span className="text-gradient">技能栈</span>
+          <h2 className="text-5xl font-serif font-bold mb-6 text-forest">
+            技术 <span className="text-accent">技能栈</span>
           </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
+          <p className="text-forest/50 max-w-2xl mx-auto text-lg">
             掌握从前端到后端、从传统开发到AI应用的完整技术体系
           </p>
-          <div className="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full mt-4" />
+          <div className="w-16 h-0.5 bg-gradient-to-r from-forest via-accent to-gold mx-auto rounded-full mt-6" />
         </motion.div>
 
         {/* Skills Grid */}
@@ -47,27 +47,25 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: categoryIndex * 0.1 }}
-              className="bg-dark-bg rounded-2xl p-6 border border-dark-border"
+              className="bg-cream-50 rounded-2xl p-8 border border-cream-200"
             >
-              <h3 className="text-lg font-semibold mb-6 flex items-center">
-                <span className="w-8 h-8 bg-primary/20 rounded-lg flex items-center justify-center mr-3">
-                  <span className="text-primary text-sm font-bold">
-                    {categoryIndex + 1}
-                  </span>
+              <h3 className="text-lg font-serif font-semibold mb-8 flex items-center text-forest">
+                <span className="w-10 h-10 bg-forest/10 rounded-lg flex items-center justify-center mr-4">
+                  <span className="text-accent font-bold">{categoryIndex + 1}</span>
                 </span>
                 {categoryLabels[category]}
               </h3>
 
-              <div className="space-y-4">
+              <div className="space-y-5">
                 {groupedSkills[category].map((skill) => (
                   <div key={skill.name}>
-                    <div className="flex justify-between mb-1">
-                      <span className="text-sm text-gray-300">{skill.name}</span>
-                      <span className="text-sm text-primary">{skill.level}%</span>
+                    <div className="flex justify-between mb-2">
+                      <span className="text-sm text-forest/70">{skill.name}</span>
+                      <span className="text-sm text-accent font-medium">{skill.level}%</span>
                     </div>
-                    <div className="h-2 bg-dark-border rounded-full overflow-hidden">
+                    <div className="h-1.5 bg-cream-200 rounded-full overflow-hidden">
                       <motion.div
-                        className="h-full bg-gradient-to-r from-primary to-accent rounded-full"
+                        className="h-full bg-gradient-to-r from-forest to-accent rounded-full"
                         initial={{ width: 0 }}
                         whileInView={{ width: `${skill.level}%` }}
                         viewport={{ once: true }}

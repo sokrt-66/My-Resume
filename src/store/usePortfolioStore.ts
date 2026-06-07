@@ -7,8 +7,6 @@ interface PortfolioState {
   setSelectedProjectId: (id: string | null) => void;
   projectFilter: string;
   setProjectFilter: (filter: string) => void;
-  isDarkMode: boolean;
-  toggleDarkMode: () => void;
 }
 
 export const usePortfolioStore = create<PortfolioState>((set) => ({
@@ -18,6 +16,4 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
   setSelectedProjectId: (id) => set({ selectedProjectId: id }),
   projectFilter: 'all',
   setProjectFilter: (filter) => set({ projectFilter: filter }),
-  isDarkMode: true,
-  toggleDarkMode: () => set((state) => ({ isDarkMode: !state.isDarkMode })),
 }));

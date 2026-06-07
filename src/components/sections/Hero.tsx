@@ -14,44 +14,44 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden texture-overlay"
     >
-      {/* Animated background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-dark-bg via-dark-bg to-primary/10">
+      {/* Elegant gradient background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-cream-100 via-cream-50 to-cream-200">
+        {/* Decorative elements */}
         <div className="absolute inset-0 opacity-30">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-accent/20 rounded-full blur-3xl animate-pulse delay-1000" />
+          <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-gradient-to-br from-forest/10 to-accent/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-gradient-to-tr from-gold/10 to-forest/10 rounded-full blur-3xl" />
         </div>
-        {/* Grid pattern */}
+        {/* Subtle pattern */}
         <div
-          className="absolute inset-0 opacity-5"
+          className="absolute inset-0 opacity-[0.015]"
           style={{
-            backgroundImage: `linear-gradient(to right, #fff 1px, transparent 1px),
-                             linear-gradient(to bottom, #fff 1px, transparent 1px)`,
-            backgroundSize: '50px 50px'
+            backgroundImage: `radial-gradient(circle at 1px 1px, #2D4A3E 1px, transparent 0)`,
+            backgroundSize: '40px 40px'
           }}
         />
       </div>
 
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.8 }}
         >
           {/* Name */}
           <motion.h1
-            className="text-5xl sm:text-7xl font-display font-bold mb-6"
-            initial={{ opacity: 0, scale: 0.9 }}
+            className="text-6xl sm:text-8xl font-serif font-bold mb-6 tracking-tight"
+            initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <span className="text-gradient">{person.name}</span>
+            <span className="text-forest">{person.name}</span>
           </motion.h1>
 
           {/* Title */}
           <motion.p
-            className="text-xl sm:text-2xl text-gray-300 mb-4 font-medium"
+            className="text-xl sm:text-2xl text-forest/60 mb-6 font-light tracking-wide"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.4 }}
@@ -59,9 +59,17 @@ export default function Hero() {
             {person.title}
           </motion.p>
 
+          {/* Divider */}
+          <motion.div
+            className="w-24 h-px bg-gradient-to-r from-transparent via-accent to-transparent mx-auto mb-6"
+            initial={{ opacity: 0, width: 0 }}
+            animate={{ opacity: 1, width: 96 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+          />
+
           {/* Bio */}
           <motion.p
-            className="text-gray-400 max-w-2xl mx-auto mb-8 leading-relaxed"
+            className="text-forest/50 max-w-2xl mx-auto mb-12 leading-relaxed text-lg"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.6 }}
@@ -71,20 +79,20 @@ export default function Hero() {
 
           {/* CTA Buttons */}
           <motion.div
-            className="flex flex-wrap justify-center gap-4 mb-12"
+            className="flex flex-wrap justify-center gap-6 mb-16"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.8 }}
           >
             <button
               onClick={scrollToAbout}
-              className="px-8 py-3 bg-gradient-to-r from-primary to-purple-600 text-white font-medium rounded-full hover:shadow-lg hover:shadow-primary/50 transition-all duration-300 transform hover:-translate-y-0.5"
+              className="px-10 py-4 bg-forest text-white font-medium rounded-full hover:bg-forest-light transition-all duration-300 shadow-elegant hover:shadow-lift"
             >
-              查看更多
+              查看我的作品
             </button>
             <a
               href={`mailto:${person.email}`}
-              className="px-8 py-3 border border-dark-border text-gray-300 font-medium rounded-full hover:bg-dark-card hover:border-primary transition-all duration-300"
+              className="px-10 py-4 border-2 border-forest text-forest font-medium rounded-full hover:bg-forest hover:text-white transition-all duration-300"
             >
               联系我
             </a>
@@ -101,13 +109,13 @@ export default function Hero() {
               href="https://github.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 bg-dark-card rounded-full hover:bg-primary/20 hover:text-primary transition-all duration-300 transform hover:scale-110"
+              className="p-4 bg-white rounded-full shadow-soft hover:shadow-elegant text-forest hover:text-accent transition-all duration-300"
             >
               <Github size={24} />
             </a>
             <a
               href={`mailto:${person.email}`}
-              className="p-3 bg-dark-card rounded-full hover:bg-primary/20 hover:text-primary transition-all duration-300 transform hover:scale-110"
+              className="p-4 bg-white rounded-full shadow-soft hover:shadow-elegant text-forest hover:text-accent transition-all duration-300"
             >
               <Mail size={24} />
             </a>
@@ -116,7 +124,7 @@ export default function Hero() {
 
         {/* Scroll indicator */}
         <motion.div
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+          className="absolute bottom-12 left-1/2 transform -translate-x-1/2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 1.2 }}
@@ -125,7 +133,7 @@ export default function Hero() {
             onClick={scrollToAbout}
             className="animate-bounce"
           >
-            <ChevronDown size={32} className="text-gray-500" />
+            <ChevronDown size={28} className="text-forest/30" />
           </button>
         </motion.div>
       </div>
