@@ -5,7 +5,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.2-3178C6?logo=typescript)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4-06B6D4?logo=tailwindcss)
 
-一个现代化的个人作品集网站，展示软件工程师的全栈开发能力和AI应用开发经验。
+一个现代化的个人作品集网站，展示软件工程师的全栈开发能力和 AI 应用开发经验。
 
 ## 技术栈
 
@@ -61,8 +61,12 @@ src/
 
 - 📧 邮箱: 2303681736@qq.com
 - 📱 电话: 16638206587
-- 💻 GitHub: https://github.com
+- 💻 GitHub: https://github.com/sokrt-66
 
 ## License
 
 MIT
+
+## 代码仓库
+
+本项目源码：https://github.com/sokrt-66/My-Resume
